@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MovieHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Стили для валидации, чтобы все было в одном месте и работало сразу */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--yellow);
+        }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        /* Подсветка ошибок */
+        .input-group.error input {
+            border-color: #ff4d4d;
+        }
+        .input-group.success input {
+            border-color: #2ecc71;
+        }
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none; /* Скрыто по умолчанию */
+        }
+        #formMessage {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🍿 MovieHub</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main class="contact-section">
+    <div class="container" style="max-width: 600px; margin: 50px auto; text-align: center;">
+        <h1>📩 Contact Us</h1>
+        <p>Have questions? Register to join our movie club!</p>
+
+        <form id="contactForm" novalidate>
+            <div class="input-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+                <div class="error-msg">Name must be at least 3 characters</div>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="example@mail.com">
+                <div class="error-msg">Please enter a valid email</div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Min. 6 characters">
+                <div class="error-msg">Password is too short</div>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat your password">
+                <div class="error-msg">Passwords do not match</div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+            <div id="formMessage"></div>
+        </form>
+    </div>
+</main>
+
+<footer>
+    ©️ 2026 MovieHub | Premium Quality
+</footer>
+
+
+
+
+<p id="msg"></p>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="./js/script.js"></script>
+
+</body>
+</html>

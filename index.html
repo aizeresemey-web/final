@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieHub</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    /* Блок фильтров */
+    .filter-box {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 35px;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      border: none;
+      cursor: pointer;
+      background: #1a1a1a;
+      color: white;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--red);
+      transform: scale(1.08);
+    }
+
+    /* Навигация слайдера */
+    .slider-container {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+    
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(229, 9, 20, 0.85);
+      color: white;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s ease;
+      z-index: 10;
+    }
+    .slider-arrow:hover {
+      background: var(--yellow);
+      color: black;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .arrow-prev { left: 0; }
+    .arrow-next { right: 0; }
+
+    /* Жесткая фиксация сетки и размеров */
+    .slide {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .slide.active {
+      display: grid;
+    }
+
+    .slide[style*="display: grid"], .slide[style*="display: block"] {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .card {
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 12px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .card img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin: 15px 0 5px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">🍿 MovieHub</div>
+
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="movies.html">Movies</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="movies-table.html">Table</a>
+    
+    <button id="openLogin" class="btn" style="margin-top:0; padding: 8px 16px; font-size:14px;">Login</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>🍿 MovieHub</h1>
+    <p>Watch the latest movies, ratings and trailers ⭐</p>
+    <button class="btn" onclick="window.location.href='movies.html'">🎬 Watch Now</button>
+  </div>
+</section>
+
+<section class="new-movies">
+
+  <h2>🎬 New Movies</h2>
+  <p>Latest releases you should watch this week ⭐</p>
+
+  <div class="filter-box">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="sci-fi">Sci-Fi</button>
+    <button class="filter-btn" data-category="drama">Drama</button>
+  </div>
+
+  <div class="slider-container">
+    <button class="slider-arrow arrow-prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+    
+    <div class="slider-box">
+
+      <div class="slide active">
+        <div class="card" data-category="sci-fi">
+          <img src="2392.jpg" alt="Project Hail Mary">
+          <h3>Project Hail Mary</h3>
+          <p class="stars">⭐⭐⭐⭐✨ 8.4</p>
+        </div>
+
+        <div class="card" data-category="drama">
+          <img src="88.jpg" alt="Housemaid">
+          <h3>Housemaid</h3>
+          <p class="stars">⭐⭐⭐✨✨ 7.6</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="card" data-category="sci-fi">
+          <img src="77.jpg" alt="Avatar">
+          <h3>Avatar: Fire and Ash</h3>
+          <p class="stars">⭐⭐⭐⭐⭐ 9.0</p>
+        </div>
+
+        <div class="card" data-category="drama">
+          <img src="55.jpg" alt="Ready or Not">
+          <h3>Ready or Not</h3>
+          <p class="stars">⭐⭐⭐✨✨ 6.5</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="card" data-category="drama">
+          <img src="75.jpg" alt="Our Fault">
+          <h3>Our Fault</h3>
+          <p class="stars">⭐⭐⭐✨✨ 7.0</p>
+        </div>
+
+        <div class="card" data-category="drama">
+          <img src="8888.jpg" alt="Zootopia 2">
+          <h3>Zootopia 2</h3>
+          <p class="stars">⭐⭐⭐✨✨ 7.8</p>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="slider-arrow arrow-next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <span class="close-btn" id="closeLogin">&times;</span>
+    <h2>Sign In</h2>
+    <form id="modalLoginForm">
+      <input type="email" placeholder="Email Address" id="loginEmail" required>
+      <input type="password" placeholder="Password" id="loginPassword" required>
+      <button type="submit" class="btn" style="width: 100%; margin-top: 5px;">Sign In</button>
+      <p class="error-msg" id="loginError" style="margin-top: 10px;"></p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  © 2026 MovieHub | Made with 🍿 and ⭐
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+  
+  // ЛОГИКА СЛАЙДЕРА
+  let currentIdx = 0;
+  const $slides = $('.slide');
+  const totalSlides = $slides.length;
+  let autoplayTimer;
+
+  function showSlide(index) {
+    if (index >= totalSlides) currentIdx = 0;
+    else if (index < 0) currentIdx = totalSlides - 1;
+    else currentIdx = index;
+
+    $slides.removeClass('active').hide();
+    $slides.eq(currentIdx).fadeIn(400).addClass('active');
+  }
+
+  $('#nextSlide').on('click', function() {
+    showSlide(currentIdx + 1);
+    resetAutoplay();
+  });
+
+  $('#prevSlide').on('click', function() {
+    showSlide(currentIdx - 1);
+    resetAutoplay();
+  });
+
+  function startAutoplay() {
+    autoplayTimer = setInterval(function() {
+      showSlide(currentIdx + 1);
+    }, 5000);
+  }
+
+  function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    startAutoplay();
+  }
+
+  startAutoplay();
+
+  // ЛОГИКА ФИЛЬТРАЦИИ
+  $('.filter-btn').on('click', function() {
+    $('.filter-btn').removeClass('active');
+    $(this).addClass('active');
+
+    const selectedCategory = $(this).data('category');
+
+    if (selectedCategory === 'all') {
+      $('.card').show();
+      $slides.hide();
+      $('.slider-arrow').show();
+      showSlide(0);
+      startAutoplay();
+    } else {
+      clearInterval(autoplayTimer);
+      $('.slider-arrow').hide();
+      
+      $slides.each(function() {
+        const $currentSlide = $(this);
+        let hasVisibleCards = false;
+
+        $currentSlide.find('.card').each(function() {
+          if ($(this).data('category') === selectedCategory) {
+            $(this).show();
+            hasVisibleCards = true;
+          } else {
+            $(this).hide();
+          }
+        });
+
+        if (hasVisibleCards) {
+          $currentSlide.show().css('display', 'grid');
+        } else {
+          $currentSlide.hide();
+        }
+      });
+    }
+  });
+
+  // МОДАЛЬНОЕ ОКНО LOGIN
+  $('#openLogin').on('click', function() {
+    $('#loginError').text('');
+    $('#loginModal').css('display', 'flex').hide().fadeIn(250);
+  });
+
+  $('#closeLogin, #loginModal').on('click', function(e) {
+    if (e.target === this || e.target.id === 'closeLogin') {
+      $('#loginModal').fadeOut(200);
+    }
+  });
+
+  $('#modalLoginForm').on('submit', function(e) {
+    e.preventDefault();
+    const email = $('#loginEmail').val();
+    const pass = $('#loginPassword').val();
+
+    if (email === "admin@hub.com" && pass === "123456") {
+      $('#loginError').css('color', '#2ecc71').text('🚀 Успешный вход!');
+      setTimeout(function() { $('#loginModal').fadeOut(200); }, 1000);
+    } else {
+      $('#loginError').text('⚠️ Неверный логин или пароль!').hide().slideDown(200);
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>

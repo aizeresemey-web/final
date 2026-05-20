@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MovieHub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --red: #e50914;
+            --black: #0d0d0d;
+            --yellow: #f5c518;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #111;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .logo {
+            color: var(--yellow);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Кнопка "На главную" */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: 1px solid #333;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            color: var(--yellow);
+            border-color: var(--yellow);
+            background: rgba(245, 197, 24, 0.05);
+        }
+
+        /* Панель поиска и добавления */
+        .controls-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            background: #141414;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            color: #555;
+        }
+
+        .btn-main {
+            background: var(--red);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-main:hover {
+            background: #b20710;
+            transform: translateY(-2px);
+        }
+
+        /* === ОФОРМЛЕНИЕ CRUD ТАБЛИЦЫ === */
+        .table-container {
+            background: #141414;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #222;
+            overflow-x: auto;
+        }
+
+        .crud-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            color: white;
+        }
+
+        .crud-table th, .crud-table td {
+            padding: 15px;
+            border-bottom: 1px solid #222;
+            vertical-align: middle;
+        }
+
+        .crud-table th {
+            font-family: 'Roboto', sans-serif;
+            text-transform: uppercase;
+            font-size: 13px;
+            color: #888;
+            letter-spacing: 1px;
+            user-select: none;
+        }
+
+        .sortable {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .sortable:hover {
+            color: var(--yellow);
+        }
+
+        .movie-poster-th {
+            width: 50px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #333;
+        }
+
+        .btn-table {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            margin-right: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-table-edit {
+            background: #f5c518;
+            color: black;
+            margin-bottom: 5px;
+        }
+
+        .btn-table-edit:hover {
+            background: white;
+        }
+
+        .btn-table-delete {
+            background: #e50914;
+            color: white;
+        }
+
+        .btn-table-delete:hover {
+            background: #b20710;
+        }
+
+        /* === МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ === */
+        .login-modal {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-box {
+            background: #1e1e1e;
+            color: white;
+            padding: 35px;
+            width: 360px;
+            border-radius: 12px;
+            position: relative;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .login-box h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .login-box input, .login-box select {
+            width: 100%;
+            padding: 10px;
+            background: #333;
+            border: 1px solid #555;
+            color: white;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            cursor: pointer;
+            font-size: 24px;
+            color: #888;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            color: white;
+        }
+
+        .btn-submit {
+            background: var(--yellow);
+            color: black;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: white;
+        }
+
+        /* === ДОБАВЛЕННЫЕ СТИЛИ ДЛЯ АНИМАЦИИ ВСПЫШКИ === */
+        .pulse-row {
+            animation: flashAnimation 1.5s ease-out;
+            border-left: 4px solid var(--yellow);
+        }
+
+        @keyframes flashAnimation {
+            0% { background-color: #332900; }
+            100% { background-color: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MOVIEHUB <span style="color: var(--red); font-size: 14px;">ADMIN</span></div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Home</a>
+        </div>
+</header>
+
+<main>
+    <h2>Movie Catalog Management (CRUD)</h2>
+    
+    <div class="controls-panel">
+        <div class="search-box">
+            <input type="text" id="movieSearch" placeholder="Search by title or genre...">
+            <i class="fas fa-search"></i>
+        </div>
+        <button class="btn-main" id="btnOpenAdd"><i class="fas fa-plus"></i> Add Movie</button>
+    </div>
+
+    <div class="table-container">
+        <table class="crud-table">
+            <thead>
+                <tr>
+                    <th>Poster</th>
+                    <th class="sortable" id="sort-title">Movie Title <i class="fas fa-sort"></i></th>
+                    <th class="sortable" id="sort-genre">Genre <i class="fas fa-sort"></i></th>
+                    <th class="sortable" id="sort-rating">Rating <i class="fas fa-sort"></i></th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="movie-rows">
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div class="login-modal" id="movieModal">
+    <div class="login-box">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h3 id="modalTitle" style="color: var(--yellow);">Edit Movie</h3>
+        <form id="movieForm">
+            <input type="hidden" id="movieIdx">
+            
+            <div class="form-group">
+                <label>Movie Title</label>
+                <input type="text" id="movieTitle" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Genre</label>
+                <input type="text" id="movieGenre" required>
+            </div>
+            
+            <div class="form-group">
+                <label>IMDb Rating</label>
+                <input type="number" id="movieRating" step="0.1" min="0" max="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Poster Link (URL)</label>
+                <input type="url" id="moviePoster" placeholder="https://example.com/image.jpg">
+            </div>
+            
+            <button type="submit" class="btn-submit" id="btnSubmitText">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        let movies = [
+            {
+                title: "Interstellar",
+                genre: "Sci-Fi",
+                rating: 8.6,
+                poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=100"
+            },
+            {
+                title: "The Dark Knight",
+                genre: "Action",
+                rating: 9.0,
+                poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=100"
+            }
+        ];
+
+        let currentSortField = '';
+        let isAscending = true;
+
+        function renderTable(dataArray) {
+            let $tbody = $('#movie-rows');
+            $tbody.empty();
+
+            if(dataArray.length === 0) {
+                $tbody.append('<tr><td colspan="5" style="text-align:center; color:#555;">Catalog is empty or nothing found</td></tr>');
+                return;
+            }
+
+            dataArray.forEach((movie, originalIndex) => {
+                let realIndex = movies.findIndex(m => m.title === movie.title);
+
+                let rowHTML = `
+                    <tr data-index="${realIndex}">
+                        <td><img src="${movie.poster || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=100'}" class="movie-poster-th" alt="Poster"></td>
+                        <td class="movie-title"><strong>${movie.title}</strong></td>
+                        <td>${movie.genre}</td>
+                        <td><span style="color: var(--yellow)">★</span> ${parseFloat(movie.rating).toFixed(1)}</td>
+                        <td>
+                            <button class="btn-table btn-table-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-table btn-table-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+                $tbody.append(rowHTML);
+            });
+        }
+
+        renderTable(movies);
+        
+        // Открытие модалки для добавления
+        $('#btnOpenAdd').on('click', function() {
+            $('#movieForm')[0].reset();
+            $('#movieIdx').val('-1');
+            $('#modalTitle').text('Add New Movie');
+            $('#btnSubmitText').text('Add to Catalog');
+            $('#movieModal').css('display', 'flex').hide().fadeIn(300); 
+        });
+
+        // Открытие модалки для редактирования
+        $(document).on('click', '.btn-table-edit', function() {
+            let index = $(this).closest('tr').data('index');
+            let movie = movies[index];
+
+            $('#movieIdx').val(index);
+            $('#movieTitle').val(movie.title);
+            $('#movieGenre').val(movie.genre);
+            $('#movieRating').val(movie.rating);
+            $('#moviePoster').val(movie.poster);
+
+            $('#modalTitle').text('Edit Movie');
+            $('#btnSubmitText').text('Save Changes');
+            
+            $('#movieModal').css('display', 'flex').hide().fadeIn(300);
+        });
+
+        // Закрытие модалки
+        $('#closeModal').on('click', function() {
+            $('#movieModal').fadeOut(200, function() { $(this).hide(); });
+        });
+
+        // Обработка формы (CREATE и UPDATE)
+        $('#movieForm').on('submit', function(e) {
+            e.preventDefault();
+
+            let idx = parseInt($('#movieIdx').val());
+            let movieData = {
+                title: $('#movieTitle').val().trim(),
+                genre: $('#movieGenre').val().trim(),
+                rating: parseFloat($('#movieRating').val()),
+                poster: $('#moviePoster').val().trim()
+            };
+
+            if (idx === -1) {
+                // CREATE
+                movies.push(movieData);
+                renderTable(movies);
+                $(`#movie-rows tr[data-index="${movies.length - 1}"]`).hide().slideDown(500);
+            } else {
+                // UPDATE
+                movies[idx] = movieData;
+                renderTable(movies);
+
+                // Добавляем CSS класс анимации вспышки на обновленную строку
+                let $editedRow = $(`#movie-rows tr[data-index="${idx}"]`);
+                $editedRow.addClass('pulse-row');
+                
+                // Удаляем класс после завершения анимации, чтобы её можно было повторить
+                setTimeout(function() {
+                    $editedRow.removeClass('pulse-row');
+                }, 1500);
+            }
+
+            $('#movieModal').fadeOut(200, function() { $(this).hide(); });
+        });
+
+        // DELETE
+        $(document).on('click', '.btn-table-delete', function() {
+            let $row = $(this).closest('tr');
+            let index = $row.data('index');
+            
+            if (confirm(`Are you sure you want to delete "${movies[index].title}"?`)) {
+                movies.splice(index, 1);
+                $row.fadeOut(500, function() {
+                    renderTable(movies);
+                });
+            }
+        });
+
+        // ПОИСК
+        $('#movieSearch').on('input', function() {
+            let searchVal = $(this).val().toLowerCase();
+            let filteredMovies = movies.filter(movie => {
+                return movie.title.toLowerCase().includes(searchVal) || 
+                       movie.genre.toLowerCase().includes(searchVal);
+            });
+            renderTable(filteredMovies);
+        });
+
+        // СОРТИРОВКА
+        function sortMovies(field) {
+            if (currentSortField === field) {
+                isAscending = !isAscending;
+            } else {
+                currentSortField = field;
+                isAscending = true;
+            }
+
+            movies.sort((a, b) => {
+                let valA = a[field];
+                let valB = b[field];
+
+                if (typeof valA === 'string') {
+                    return isAscending ? valA.localeCompare(valB) : valB.localeCompare(valA);
+                } else {
+                    return isAscending ? valA - valB : valB - valA;
+                }
+            });
+
+            // Визуальное обновление иконок стрелочек
+            $('.sortable i').removeClass('fa-sort-up fa-sort-down').addClass('fa-sort');
+            let currentIcon = $(`#sort-${field} i`);
+            if (isAscending) {
+                currentIcon.removeClass('fa-sort').addClass('fa-sort-up');
+            } else {
+                currentIcon.removeClass('fa-sort').addClass('fa-sort-down');
+            }
+
+            renderTable(movies);
+        }
+
+        $('#sort-title').on('click', function() { sortMovies('title'); });
+        $('#sort-genre').on('click', function() { sortMovies('genre'); });
+        $('#sort-rating').on('click', function() { sortMovies('rating'); });
+    });
+</script>
+
+</body>
+</html>
